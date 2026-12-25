@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS12 LOMBOK — WMS Hub</title>
+  <meta name="description" content="Portal utama Warehouse Management System SS12 LOMBOK: Stock Opname dan Picking List." />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SS12 LOMBOK" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-badge">WMS HUB</div>
+      <h1>SS12 LOMBOK</h1>
+      <p>Warehouse Management System</p>
+      <div id="network-status" class="status-pill status-online">Online</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-heading">
+      <h2>Modul Operasional</h2>
+      <span>2 Aktif</span>
+    </section>
+
+    <section class="grid-menu" aria-label="Menu utama WMS">
+      <a
+        class="card"
+        href="https://link-stock-opname-kamu.example.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">📋</span>
+          <span class="tag">Inventory</span>
+        </div>
+        <strong>Stock Opname</strong>
+        <small>Hitung fisik barang dan cocokkan selisih stok sistem</small>
+        <span class="action-link">Buka Modul →</span>
+      </a>
+
+      <a
+        class="card"
+        href="https://link-picking-list-kamu.example.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">🛒</span>
+          <span class="tag">Outbound</span>
+        </div>
+        <strong>Picking List</strong>
+        <small>Ambil dan siapkan barang sesuai daftar pesanan</small>
+        <span class="action-link">Buka Modul →</span>
+      </a>
+    </section>
+
+    <section class="info-box">
+      <strong>Siap untuk dikembangkan</strong>
+      <p>
+        Tambahkan modul baru kapan saja dengan menyalin satu blok <code>&lt;a class="card"&gt;</code>
+        di dalam <code>index.html</code> lalu melakukan <em>commit</em> ke GitHub.
+      </p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    SS12 LOMBOK • GitHub Pages PWA
+  </footer>
+
+  <script>
+    const statusEl = document.getElementById("network-status");
+
+    function updateNetworkStatus() {
+      if (!statusEl) return;
+      if (navigator.onLine) {
+        statusEl.textContent = "Online";
+        statusEl.className = "status-pill status-online";
+      } else {
+        statusEl.textContent = "Offline (Hub Tersimpan)";
+        statusEl.className = "status-pill status-offline";
+      }
+    }
+
+    window.addEventListener("online", updateNetworkStatus);
+    window.addEventListener("offline", updateNetworkStatus);
+    updateNetworkStatus();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Service worker gagal didaftarkan:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
