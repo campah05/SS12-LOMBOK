@@ -10,10 +10,346 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SS12 LOMBOK" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-surface: #131c31;
+      --bg-surface-hover: #1b2845;
+      --border-subtle: #243354;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.16);
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-text: #34d399;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      padding: 18px 18px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .modal-header p {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      background: #090e1a;
+    }
+
+    .poster-5r {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .modal-footer {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .btn-confirm {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover {
+      background: var(--accent-dark);
+    }
+
+    .app-header {
+      background: linear-gradient(160deg, var(--accent) 0%, var(--accent-dark) 100%);
+      padding: 28px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+
+    .app-header p {
+      margin: 4px 0 12px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .status-online {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .status-offline {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-heading span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .card strong {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .card small {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .action-link {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .info-box {
+      margin-top: 18px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .btn-reset-cache {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset-cache:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 24px 16px 32px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 380px) {
+      .grid-menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Pop-up Konfirmasi 5R -->
   <div id="modal-5r" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-5r-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -119,8 +455,10 @@
       <strong>Satu pintu operasional gudang</strong>
       <p>
         Akses cepat ke <strong>SOHARIAN</strong>, <strong>PICKINGLIST</strong>, <strong>MONSTOCK</strong>, dan <strong>OOSTOKO</strong>.
-        Modul tambahan bisa ditambahkan kapan saja di <code>index.html</code>.
       </p>
+      <button id="btn-reset-cache" type="button" class="btn-reset-cache">
+        Perbarui Cache &amp; Muat Ulang Halaman
+      </button>
     </section>
   </main>
 
@@ -132,6 +470,7 @@
     const statusEl = document.getElementById("network-status");
     const modal5r = document.getElementById("modal-5r");
     const btnConfirm5r = document.getElementById("btn-confirm-5r");
+    const btnResetCache = document.getElementById("btn-reset-cache");
     const STORAGE_KEY_5R = "ss12_5r_confirmed_session";
 
     function updateNetworkStatus() {
@@ -160,6 +499,25 @@
 
     if (btnConfirm5r) {
       btnConfirm5r.addEventListener("click", close5rModal);
+    }
+
+    if (btnResetCache) {
+      btnResetCache.addEventListener("click", async () => {
+        try {
+          if ("caches" in window) {
+            const names = await caches.keys();
+            await Promise.all(names.map((name) => caches.delete(name)));
+          }
+          if ("serviceWorker" in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((reg) => reg.unregister()));
+          }
+        } catch (e) {
+          console.error(e);
+        }
+        sessionStorage.removeItem(STORAGE_KEY_5R);
+        location.reload();
+      });
     }
 
     if (!sessionStorage.getItem(STORAGE_KEY_5R)) {
