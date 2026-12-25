@@ -1,7 +1,7 @@
 {
   "name": "SS12 LOMBOK - WMS Hub",
   "short_name": "SS12 LOMBOK",
-  "description": "Aplikasi hub Warehouse Management System SS12 LOMBOK untuk SOHARIAN, PICKINGLIST, dan MONSTOCK.",
+  "description": "Aplikasi hub Warehouse Management System SS12 LOMBOK untuk SOHARIAN, PICKINGLIST, MONSTOCK, dan OOSTOKO (Out of Stock Toko).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
