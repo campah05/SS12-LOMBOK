@@ -1,4 +1,4 @@
-const CACHE_NAME = "ss12-lombok-v7";
+const CACHE_NAME = "ss12-lombok-v8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
