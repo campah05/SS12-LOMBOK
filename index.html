@@ -10,10 +10,34 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SS12 LOMBOK" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Pop-up Konfirmasi 5R -->
+  <div id="modal-5r" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-5r-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-badge">BRIEFING GUDANG</span>
+        <h2 id="modal-5r-title">Pengingat Budaya 5R</h2>
+        <p>Harap baca dan terapkan prinsip 5R sebelum memulai aktivitas.</p>
+      </div>
+
+      <div class="modal-body">
+        <img
+          src="5r.png"
+          alt="Poster Terapkan 5R: Ringkas, Rapi, Resik, Rawat, Rajin"
+          class="poster-5r"
+        />
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-confirm-5r" type="button" class="btn-confirm">
+          Saya Sudah Membaca &amp; Konfirmasi
+        </button>
+      </div>
+    </div>
+  </div>
+
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-badge">WMS HUB</div>
@@ -83,10 +107,10 @@
       >
         <div class="card-top">
           <span class="icon" aria-hidden="true">🏪</span>
-          <span class="tag">Toko</span>
+          <span class="tag">Out of Stock</span>
         </div>
         <strong>OOSTOKO</strong>
-        <small>Kelola operasional dan data terkait toko</small>
+        <small>Pantau dan kelola data Out of Stock Toko</small>
         <span class="action-link">Buka Modul →</span>
       </a>
     </section>
@@ -106,6 +130,9 @@
 
   <script>
     const statusEl = document.getElementById("network-status");
+    const modal5r = document.getElementById("modal-5r");
+    const btnConfirm5r = document.getElementById("btn-confirm-5r");
+    const STORAGE_KEY_5R = "ss12_5r_confirmed_session";
 
     function updateNetworkStatus() {
       if (!statusEl) return;
@@ -116,6 +143,27 @@
         statusEl.textContent = "Offline (Hub Tersimpan)";
         statusEl.className = "status-pill status-offline";
       }
+    }
+
+    function open5rModal() {
+      if (!modal5r) return;
+      modal5r.classList.add("is-open");
+      document.body.classList.add("modal-open");
+    }
+
+    function close5rModal() {
+      if (!modal5r) return;
+      sessionStorage.setItem(STORAGE_KEY_5R, "1");
+      modal5r.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+    }
+
+    if (btnConfirm5r) {
+      btnConfirm5r.addEventListener("click", close5rModal);
+    }
+
+    if (!sessionStorage.getItem(STORAGE_KEY_5R)) {
+      open5rModal();
     }
 
     window.addEventListener("online", updateNetworkStatus);
