@@ -133,6 +133,10 @@ body {
   transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 
+.card-full {
+  grid-column: 1 / -1;
+}
+
 .card:hover {
   background: var(--bg-surface-hover);
   border-color: var(--accent);
@@ -217,5 +221,9 @@ body {
 @media (max-width: 380px) {
   .grid-menu {
     grid-template-columns: 1fr;
+  }
+
+  .card-full {
+    grid-column: auto;
   }
 }
