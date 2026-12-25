@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SS12 LOMBOK — WMS Hub</title>
-  <meta name="description" content="Portal utama Warehouse Management System SS12 LOMBOK: Stock Opname dan Picking List." />
+  <meta name="description" content="Portal utama Warehouse Management System SS12 LOMBOK: SOHARIAN, PICKINGLIST, dan MONSTOCK." />
   <meta name="theme-color" content="#0284c7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -26,7 +26,7 @@
   <main class="container">
     <section class="section-heading">
       <h2>Modul Operasional</h2>
-      <span>2 Aktif</span>
+      <span>3 Aktif</span>
     </section>
 
     <section class="grid-menu" aria-label="Menu utama WMS">
@@ -38,10 +38,10 @@
       >
         <div class="card-top">
           <span class="icon" aria-hidden="true">📋</span>
-          <span class="tag">Inventory</span>
+          <span class="tag">Opname</span>
         </div>
-        <strong>Stock Opname</strong>
-        <small>Hitung fisik barang dan cocokkan selisih stok sistem</small>
+        <strong>SOHARIAN</strong>
+        <small>Stock opname harian dan pencocokan fisik barang</small>
         <span class="action-link">Buka Modul →</span>
       </a>
 
@@ -55,17 +55,32 @@
           <span class="icon" aria-hidden="true">🛒</span>
           <span class="tag">Outbound</span>
         </div>
-        <strong>Picking List</strong>
+        <strong>PICKINGLIST</strong>
         <small>Ambil dan siapkan barang sesuai daftar pesanan</small>
+        <span class="action-link">Buka Modul →</span>
+      </a>
+
+      <a
+        class="card card-full"
+        href="https://campah05.github.io/MONSTOCK/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">📦</span>
+          <span class="tag">Monitoring</span>
+        </div>
+        <strong>MONSTOCK</strong>
+        <small>Pantau posisi dan ketersediaan stok barang secara berkala</small>
         <span class="action-link">Buka Modul →</span>
       </a>
     </section>
 
     <section class="info-box">
-      <strong>Siap untuk dikembangkan</strong>
+      <strong>Satu pintu operasional gudang</strong>
       <p>
-        Tambahkan modul baru kapan saja dengan menyalin satu blok <code>&lt;a class="card"&gt;</code>
-        di dalam <code>index.html</code> lalu melakukan <em>commit</em> ke GitHub.
+        Akses cepat ke <strong>SOHARIAN</strong>, <strong>PICKINGLIST</strong>, dan <strong>MONSTOCK</strong>.
+        Modul tambahan bisa ditambahkan kapan saja di <code>index.html</code>.
       </p>
     </section>
   </main>
