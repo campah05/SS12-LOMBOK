@@ -1,9 +1,10 @@
-const CACHE_NAME = "ss12-lombok-v6";
+const CACHE_NAME = "ss12-lombok-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
-  "./manifest.json"
+  "./manifest.json",
+  "./5r.png"
 ];
 
 self.addEventListener("install", (event) => {
